@@ -13,6 +13,15 @@ export function readSupabaseEnvConfig(): SupabaseEnvConfig | null {
     return null;
   }
 
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
   return { url, publishableKey };
 }
 

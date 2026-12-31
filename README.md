@@ -66,3 +66,18 @@ npm run test:e2e
    SELECT set_config('campusrecover.allow_role_grant', 'true', true);
    UPDATE public.profiles SET role = 'staff' WHERE campus_email = 'security.desk@nalandatech.edu.in';
    ```
+
+## Publish & Deploy Guide (Client Handoff)
+
+Pre-configured for zero-cost static hosting on **Vercel** ([vercel.json](vercel.json)), **Netlify** ([netlify.toml](netlify.toml)), and **Cloudflare Pages** ([public/_redirects](public/_redirects)):
+
+1. **Build settings:**
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Node version: `22` (or `20+`)
+2. **Immediate Demo Deployment (No Env Vars Needed):**
+   - Deploy branch `campusrecover-flagship` directly. Without environment variables, the site automatically starts in **Demo Mode** with full local workflows.
+3. **Enabling Live Connected Mode Later:**
+   - Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in your hosting provider's Environment Variables settings (never add a `service_role` key to client env vars).
+   - Add your deployed production URL to **Supabase Dashboard → Authentication → URL Configuration** (`Site URL` and `Redirect URLs`).
+   - Redeploy to switch default startup to **Connected Mode**.
